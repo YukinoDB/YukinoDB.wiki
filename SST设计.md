@@ -18,8 +18,6 @@
 +------------+
 | key_len    | 4 bytes
 +------------+
-| version    | 8 bytes (big-endian)
-+------------+
 | key bytes  | 由key_len指定
 ~            ~
 +------------+
@@ -37,7 +35,7 @@
 ## SST文件结构
 
 ```
-+--------+-------+-------+
++--------+-------+-------+ <- 文件头
 | data   | block | chunk |
 | region |       | chunk |
 |        |       | ..... |
@@ -47,5 +45,35 @@
 |        |       | ..... |
 +--------+-------+-------+
 | footer |       |       |
-+--------+-------+-------+
++--------+-------+-------+ <- 文件尾
+```
+
+### footer
+
+footer是sst的元数据保存区域，位置处于文件的最尾部。
+
+它包含以下部分：
+
+* file-version: 文件版本号
+* index-offset: 索引区域的偏移量，相对于文件尾部。
+* footer-len: footer区域的总长度。
+* magic-number: 幻数，用来确定文件类型。
+
+
+```
+footer
+
++----------------+
+| file-version   | varint32-encoding
++----------------+
+| min-key-offset | 
++----------------+
+| max-key-offset | 
++----------------+
+| index-offset   | varint64-encoding
++----------------+
+| footer-len     | 2 bytes
++----------------+
+| magic-number   | 4 bytes
++----------------+
 ```
