@@ -51,56 +51,79 @@
 
 footer是sst的元数据保存区域，位置处于文件的最尾部。
 
-它包含以下部分：
-
-* file-version: 文件版本号
-* index-offset: 索引区域的偏移量，相对于文件尾部。
-* footer-len: footer区域的总长度。
-* magic-number: 幻数，用来确定文件类型。
-* recovery-count: 前缀压缩的恢复计数，前缀压缩算法达到此数量后就重置，重新开始计算前缀。
-* block-size: 块大小。
-
 ```
 footer
 
 +----------------+
 | file-version   | varint32-encoding
 +----------------+
-| recovery-count | varint32-enoding
+| restart-count  | varint32-enoding
 +----------------|
 | block-size     | varint32-encoding
 +----------------+
-| min-key-offset | 
-+----------------+
-| max-key-offset | 
+| padding bytes  |
 +----------------+
 | index-offset   | varint64-encoding
-+----------------+
-| footer-len     | 2 bytes
 +----------------+
 | magic-number   | 4 bytes
 +----------------+
 ```
 
-### 2.2 index region
+它包含以下部分：
 
-index region是索引区域，用前缀压缩的方式保存key；
-为方便二分查找查询key，index-key按从小到大的顺序排列。
+* file-version: 文件版本号
+* index-offset: 索引区域的偏移量，相对于文件尾部。
+* footer-len: footer区域的总长度。
+* magic-number: 幻数，用来确定文件类型。
+* restart-count: 前缀压缩的恢复计数，前缀压缩算法达到此数量后就重置，重新开始计算前缀。
+* padding bytes: 填充字节，将footer填充为固定长度。
+* block-size: 块大小。
+
+### 2.2 block
+
+block是sst最小的IO单位，即每次读写都只会读写1 block大小的数据。
+
+block-size应该要设置为一页大小。
+
+结构：
 
 ```
-index结构
+block:
++-----------+
+| chunk0    |
++-----------+
+| chunk1    |
++-----------+
+| .....     |
++-----------+
+| chunkN    |
++-----------+
+| index     | 4 bytes * (num_index)
++-----------+
+| num_index | 4 bytes
++-----------+ 
+| trailer   |
++-----------+
 
-+--------------+
-| len          | varint32-encoding
-+--------------+
-| prefix-len   | varint32-encoding
-+--------------+
-| stuff-len    | varint32-encoding
-+--------------+
-| stuff-bytes  | 由stuff-len指定
-+--------------+
-| value-offset | 值的偏移量，相对于文件头 varint64-encoding
-+--------------+
+chunk:
++-------------------+
+| shared_size       | varint32-encoding
++-------------------+
+| unshared_size     | varint32-encoding
++-------------------+
+| value_size        | varint64-encoding
++-------------------+
+| unshared_key_data | unshared_size
++-------------------+
+| value_data        | value_size
++-------------------+
+
+trailer
++-------+
+| type  | 1 byte
++-------+
+| crc32 | 4 bytes
++-------+
 ```
 
 *前缀压缩保存*
