@@ -1,6 +1,5 @@
-# SST设计
 
-## 名词解释
+1. ## 名词解释
 
 |*名词*|*说明*|
 |------|-----|
@@ -32,7 +31,7 @@
 * 最大key-value总长度：1TB
 * 最大版本数：18446744073709551616
 
-## SST文件结构
+2. ## SST文件结构
 
 ```
 +--------+-------+-------+ <- 文件头
@@ -48,7 +47,7 @@
 +--------+-------+-------+ <- 文件尾
 ```
 
-### footer
+2.1 ### footer
 
 footer是sst的元数据保存区域，位置处于文件的最尾部。
 
@@ -58,13 +57,18 @@ footer是sst的元数据保存区域，位置处于文件的最尾部。
 * index-offset: 索引区域的偏移量，相对于文件尾部。
 * footer-len: footer区域的总长度。
 * magic-number: 幻数，用来确定文件类型。
-
+* recovery-count: 前缀压缩的恢复计数，前缀压缩算法达到此数量后就重置，重新开始计算前缀。
+* block-size: 块大小。
 
 ```
 footer
 
 +----------------+
 | file-version   | varint32-encoding
++----------------+
+| recovery-count | varint32-enoding
++----------------|
+| block-size     | varint32-encoding
 +----------------+
 | min-key-offset | 
 +----------------+
@@ -77,3 +81,52 @@ footer
 | magic-number   | 4 bytes
 +----------------+
 ```
+
+### 2.2 index region
+
+index region是索引区域，用前缀压缩的方式保存key；
+为方便二分查找查询key，index-key按从小到大的顺序排列。
+
+```
+index结构
+
++--------------+
+| len          | varint32-encoding
++--------------+
+| prefix-len   | varint32-encoding
++--------------+
+| stuff-len    | varint32-encoding
++--------------+
+| stuff-bytes  | 由stuff-len指定
++--------------+
+| value-offset | 值的偏移量，相对于文件头 varint64-encoding
++--------------+
+```
+
+*前缀压缩保存*
+
+```
+如果有key：
+
+1 aaa
+2 aaab
+3 aaabcc
+4 aab
+5 aabc
+
+前缀压缩结果：
+  -----------------
+1 | 0 | a | a | a |
+  -----------------
+2 | 3 | b |
+  -----------------
+3 | 4 | c | c |
+  -----------------
+4 | 0 | a | a | b
+  -----------------
+5 | 3 | c |
+  -----------------
+```
+
+
+
