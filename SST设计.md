@@ -157,6 +157,8 @@ index region：只保存每个data-block的last-key，作为索引。value是这
 
 ## 4. 类
 
+__SST构造器，用来构建一个SST文件__
+
 ```c++
 class TableBuilder {
     TableBuilder(const TableOptions &options, io::Writer *writer);
@@ -169,13 +171,34 @@ class TableBuilder {
 }
 ```
 
+__SST文件的选项__
+
 ```c++
 struct TableOptions {
-    uint32_t file_version;
-    uint32_t magic_number;
-    uint32_t block_size;
-    int restart_interval;
+    uint32_t file_version; // 文件版本号
+    uint32_t magic_number; // 幻数
+    uint32_t block_size;   // 块大小
+    int restart_interval;  // 前缀压缩重置计数
 };
 ```
+
+__Key-Value对__
+
+```c++
+class Chunk {
+    Slice key_slice() const;
+    Slice value_slice() const;
+
+    uint64_t size() const;
+    uint32_t key_size() const;
+
+    const uint8_t *key() const;
+    const uint8_t *value() const;
+
+    uint8_t *mutable_key();
+    uint8_t *mutable_value();
+};
+```
+
 
 
