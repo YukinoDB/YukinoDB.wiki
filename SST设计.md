@@ -3,11 +3,10 @@
 
 |*名词*|*说明*|
 |------|-----|
-|slice|一个key-value对组成的byte array|
-|chunk|保存在文件中的slice|
+|chunk|一个key-value对组成的byte array|
 |block|多个chunk组成，尽量凑成一页|
 
-## Key-Value
+2. ## Key-Value
 
 为防止多次IO和内存拷贝，key-value都放置在一个byte array中。
 
@@ -31,7 +30,7 @@
 * 最大key-value总长度：1TB
 * 最大版本数：18446744073709551616
 
-2. ## SST文件结构
+3. ## SST文件结构
 
 ```
 +--------+-------+-------+ <- 文件头
@@ -47,7 +46,7 @@
 +--------+-------+-------+ <- 文件尾
 ```
 
-2.1 ### footer
+3.1 ### footer
 
 footer是sst的元数据保存区域，位置处于文件的最尾部。
 
@@ -75,11 +74,11 @@ footer
 * index-offset: 索引区域的偏移量，相对于文件尾部。
 * footer-len: footer区域的总长度。
 * magic-number: 幻数，用来确定文件类型。
-* restart-count: 前缀压缩的恢复计数，前缀压缩算法达到此数量后就重置，重新开始计算前缀。
+* restart-interval: 前缀压缩的恢复计数，前缀压缩算法达到此数量后就重置，重新开始计算前缀。
 * padding bytes: 填充字节，将footer填充为固定长度。
 * block-size: 块大小。
 
-### 2.2 block
+### 3.2 block
 
 block是sst最小的IO单位，即每次读写都只会读写1 block大小的数据。
 
@@ -126,6 +125,11 @@ trailer
 +-------+
 ```
 
+data region：保存的是key-value对数据本身
+index region：只保存每个data-block的last-key，作为索引。value是这个block的(offset,size)对。
+
+> last-key: 
+
 *前缀压缩保存*
 
 ```
@@ -151,5 +155,8 @@ trailer
   -----------------
 ```
 
+## 4. 类
+
+ 
 
 
