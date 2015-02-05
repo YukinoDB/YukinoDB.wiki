@@ -56,7 +56,7 @@ footer
 +----------------+
 | file-version   | varint32-encoding
 +----------------+
-| restart-count  | varint32-enoding
+| restart-interval  | varint32-enoding
 +----------------|
 | block-size     | varint32-encoding
 +----------------+
@@ -157,6 +157,25 @@ index region：只保存每个data-block的last-key，作为索引。value是这
 
 ## 4. 类
 
- 
+```c++
+class TableBuilder {
+    TableBuilder(const TableOptions &options, io::Writer *writer);
+
+    // 添加一个: chunk
+    Status Append(const Chunk &chunk);
+
+    // 结束写入
+    Status Finalize();
+}
+```
+
+```c++
+struct TableOptions {
+    uint32_t file_version;
+    uint32_t magic_number;
+    uint32_t block_size;
+    int restart_interval;
+};
+```
 
 
