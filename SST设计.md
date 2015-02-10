@@ -62,7 +62,7 @@ footer
 +----------------+
 | padding bytes  |
 +----------------+
-| index-offset   | varint64-encoding
+| index-offset   | 8 bytes
 +----------------+
 | magic-number   | 4 bytes
 +----------------+
