@@ -31,18 +31,20 @@
 * smallest-key: 文件包含的最小key
 * laregest-key: 文件包含的最大key
 * size: 文件的总大小
+* ctime: 文件创建时间
 
+sst文件名为：[last-version].sst
 Level-0 文件：文件间的smallest-key和largest-key会相交。
 
-0-0.sst
-0-1.sst
+0.sst
+1.sst
 ...
-0-n.sst
+n.sst
 
 level-1 文件：level > 0 文件间的key都不会相交
 
-1-0.sst
-1-1.sst
+10.sst
+11.sst
 
 level-0 compact to level-1:
 
