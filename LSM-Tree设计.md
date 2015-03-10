@@ -70,3 +70,10 @@ l |
 
 1. 当level-0文件数大于`max-num-level0-file`或者文件大小大于`max-size-level0-file`时候，compact最旧的文件到level-1；
 2. 当level-0发生compaction时，level > 0的文件全部 level + 1，直到compact最后一个level
+
+## Version
+
+Version表示
+
+MANIFEST
+CURRENT
