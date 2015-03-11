@@ -80,11 +80,16 @@ VersionPatch表示每次Compaction发生后的变化量。包含：
 * next-file-number: 下一次sst文件的编号。
 * deletion: 删除的文件。
 * creation: 创建的文件。
+* redo-log-number: 现在的redo日志文件编号。
+* prev-redo-log-number: 前一个redo日志文件编号。
+* compaction-level: compaction级别。
+* compaction-key: compaction key。
 
 Version + VersionPath = Current Version
 
 Version的持久化：Version和VersionPatch需要持久化，为了方便Repair的实现。
 
-MANIFEST: 保存VersionPatch。
-CURRENT: 保存当前的MANIFEST文件名。
+* MANIFEST: 保存VersionPatch。
+* CURRENT: 保存当前的MANIFEST文件名。
 
+## Recovery
