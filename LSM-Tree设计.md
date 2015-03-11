@@ -73,7 +73,15 @@ l |
 
 ## Version
 
-Version表示
+Version表示每次Compaction发生后数据库状态的快照。
+
+VersionPatch表示每次Compaction发生后的变化量。包含：
+* last-version: 最后的列数据的sequence-number。
+* next-file-number: 下一次sst文件的编号。
+* deletion: 删除的文件。
+* creation: 创建的文件。
+
+Version + VersionPath = Current Version
 
 MANIFEST
 CURRENT
