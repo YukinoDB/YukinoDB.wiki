@@ -83,5 +83,8 @@ VersionPatch表示每次Compaction发生后的变化量。包含：
 
 Version + VersionPath = Current Version
 
-MANIFEST
-CURRENT
+Version的持久化：Version和VersionPatch需要持久化，为了方便Repair的实现。
+
+MANIFEST: 保存VersionPatch。
+CURRENT: 保存当前的MANIFEST文件名。
+
