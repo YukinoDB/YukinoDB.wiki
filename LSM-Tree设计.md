@@ -93,3 +93,13 @@ Version的持久化：Version和VersionPatch需要持久化，为了方便Repair
 * CURRENT: 保存当前的MANIFEST文件名。
 
 ## Recovery
+
+数据库重新被打开时，需要将数据恢复到一致的状态。
+
+需要恢复的有两项：
+
+* 元数据状态:
+    * 当前所有level的文件列表与文件元数据。
+    * last-version上一次的最后的版本号码。
+    * redo-log/上一个redo-log的文件编号。
+* key-value对。
