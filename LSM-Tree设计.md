@@ -66,14 +66,17 @@ l |
 ```
 
 策略：
-最大level数：max-level-num
+最大level数：max-level
 
 1. 当level-0文件数大于`max-num-level0-file`或者文件大小大于`max-size-level0-file`时候，compact最旧的文件到level-1；
-2. 当level-0发生compaction时，level > 0的文件全部 level + 1，直到compact最后一个level
+2. 当level-N(0 < N < max-level - 1)文件总大小超过`max-size-level0-file * (N + 1)`时候，compact到下一(N + 1)level；
+3. 当level-L(L = max-level - 1)文件总大小超过`max-size-level0-file * L`时候，compact本层所有文件；
+
+最旧信息将最终被compact到最后一level。
 
 ## Version
 
-Version表示每次Compaction发生后数据库状态的快照。
+Version表示每次Compaction发生后数据库状态（元数据）的快照
 
 VersionPatch表示每次Compaction发生后的变化量。包含：
 * last-version: 最后的列数据的sequence-number。
