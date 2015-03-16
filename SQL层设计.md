@@ -27,3 +27,20 @@ key-value pair:
 |   field-id  | 2 bytes
 +-------------+
 ```
+
+## SQL Parsing
+
+select 1 + a from t
+
+```asm
+column_expr0:
+add rax, 1
+ret
+```
+
+```asm
+call _next
+mov rbx, 
+call _to_int
+```
+
