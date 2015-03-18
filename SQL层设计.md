@@ -13,6 +13,7 @@
 
 期望key排列为：
 
+```
 row-key-1:field-1
 row-key-1:field-2
 row-key-1:field-3
@@ -20,6 +21,7 @@ row-key-1:field-3
 row-key-2:field-1
 row-key-2:field-3
 ...
+```
 
 > 便于按行扫表
 
@@ -40,19 +42,22 @@ key-value pair:
 +-------------+
 ```
 
-## SQL Parsing
+## SQL
 
-select 1 + a from t
+### DDL
 
-```asm
-column_expr0:
-add rax, 1
-ret
-```
+* CREATE
+* ALTER
+* DROP
 
-```asm
-call _next
-mov rbx, 
-call _to_int
-```
+### DML
+
+* INSERT
+* UPDATE
+* DELETE
+* SELECT
+
+
+
+
 
