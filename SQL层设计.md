@@ -11,6 +11,18 @@
 
 ## 存储结构
 
+期望key排列为：
+
+row-key-1:field-1
+row-key-1:field-2
+row-key-1:field-3
+...
+row-key-2:field-1
+row-key-2:field-3
+...
+
+> 便于按行扫表
+
 key-value pair:
 [row-key + field-id] [value]
 
